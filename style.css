@@ -56,6 +56,12 @@ nav a:first-child{margin-right:auto}
 .bars i::after{content:"";position:absolute;left:25%;top:-4px;bottom:-4px;border-left:3px solid var(--acc)}
 .bars .no{background:linear-gradient(90deg,var(--soft) var(--w),var(--line) 0)}
 
+.money{margin:0;background:var(--field);color:#fff;border-radius:18px;padding:clamp(18px,3vw,32px)}
+.money figcaption{font-weight:700;font-size:20px;line-height:1.25}
+.split{display:grid;grid-template-columns:minmax(0,9fr) minmax(74px,1fr);gap:4px;margin-top:16px}
+.split span{background:#fff;color:var(--deep);padding:14px;font-size:15px;line-height:1.3}.split span+span{background:#ffb9ad}
+.split b{display:block;font-size:22px}
+.ends{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:20px}.ends p{margin:0;border-top:3px solid #fff;padding-top:12px;font-size:16px}.ends b{display:block;margin-bottom:4px}
 .path{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0 20px;margin:clamp(28px,4vw,48px) 0 0;padding:0;list-style:none}
 .path li{border-top:4px solid var(--near);padding-top:14px;position:relative;margin:0;font-size:16px;line-height:1.45}
 .path li::before{content:"";position:absolute;top:-11px;left:0;width:18px;height:18px;border-radius:50%;background:var(--sun)}
@@ -66,4 +72,5 @@ nav a:first-child{margin-right:auto}
 .month ul{margin-top:0}
 footer{background:var(--deep);color:#fff}footer a{color:#fff}
 @media(max-width:900px){.two,.rows>div,.month{grid-template-columns:minmax(0,1fr)}.figs{grid-template-columns:repeat(2,minmax(0,1fr))}.path{grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 20px}}
+@media(max-width:560px){.ends{grid-template-columns:minmax(0,1fr)}}
 @media print{.demo button{display:none}}

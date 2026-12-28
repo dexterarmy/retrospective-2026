@@ -8,7 +8,7 @@
 <link rel="stylesheet" href="style.css"></head><body>
 
 <header class="hero"><div class="top"><div class="in">
-<nav aria-label="Main"><a href="https://dexterarmy.github.io/portfolio/">Mohit Sharma</a><a href="#ai">AI work</a><a href="#platform">Platform</a><a href="#french">French</a><a href="#side">Side projects</a><a href="log.html">Month by month</a></nav>
+<nav aria-label="Main"><a href="https://dexterarmy.github.io/portfolio/">Mohit Sharma</a><a href="#ai">AI work</a><a href="#platform">Platform</a><a href="#french">French</a><a href="#sports">Sports OTG</a><a href="#doapp">DoApp</a><a href="#side">Side projects</a><a href="log.html">Month by month</a></nav>
 <h1>My 2026: making AI systems answer for themselves</h1>
 <p class="lead">I'm a full stack engineer on Asenion, an AI governance platform. This year I built its policy rule engine, its compliance scoring and its AI testing screens. Outside work I built agents from scratch to learn how they fail.</p>
 </div></div>
@@ -103,13 +103,41 @@
 <li>Notifications follow each recipient's language, not the sender's.</li></ul></div>
 </div></section>
 
-<section class="band" id="side"><div class="in">
-<h2>Outside the day job</h2>
+<section class="band" id="sports"><div class="in">
+<div class="two">
+<div><h2>Sports OTG</h2><p class="when">July to September 2026</p>
+<p class="lead">A platform where players find and book sports grounds, and ground owners run their venues. I work on it with a small team outside my day job.</p>
+<p>My biggest piece was the plan for two hard questions: who gets to list a ground, and who holds the money until the game is played.</p></div>
+<figure class="money"><figcaption>My payment design, for an example ₹1,000 booking</figcaption>
+<p>The platform collects the payment and splits it.</p>
+<div class="split"><span><b>₹900</b> held for the owner</span><span><b>₹100</b> fee</span></div>
+<div class="ends"><p><b>Player cancels in time</b>The refund comes from the held money, back to the way they paid.</p><p><b>The cancellation window closes</b>The owner gets paid. Nobody has to ask an owner to return money.</p></div></figure>
+</div>
 <div class="rows">
-<div><div><h3>Sports OTG</h3><p class="when">July to September</p></div><p>A platform for booking sports grounds. I wrote the design for vetting venue owners and handling marketplace payments, then built the admin app where owners are approved. Later I fixed a demo sign-in problem and a database step in the deploy.</p></div>
+<div><h3>Designed owner onboarding</h3><p>New owners start with basic permissions and gain owner access only when an admin approves them. The form is staged: a few details to apply, then tax and bank details before the first payout. Many owners run a turf on leased land, so a lease, utility bill or signed declaration counts as proof.</p></div>
+<div><h3>Designed marketplace payments</h3><p>I mapped how a booking is paid, split, held, refunded and released through Razorpay. Players never have to share bank details, even for a refund.</p></div>
+<div><h3>Built the first admin app</h3><p>About 1,450 lines in Next.js 15 and React 19, with a queue for approving or rejecting owner applications. I kept each feature self-contained, and the team has since added two-factor sign-in, identity checks and owner management to the app.</p></div>
+<div><h3>Fixed the API deploy</h3><p>The build was shipping without its generated database client. I added the missing step so it goes out with every release to the development server.</p></div>
+<div><h3>Fixed the demo sign-in</h3><p>Demo accounts now sign in as players, so a demo opens on the right side of the product.</p></div>
+</div></div></section>
+
+<section class="band pink" id="doapp"><div class="in">
+<h2>DoApp</h2><p class="when">October 2024 to July 2025</p>
+<p class="lead">A to-do app built with several of the same teammates. I wrote much of the early backend. This work came before 2026, but it's where I first built many of the pieces I now use every day.</p>
+<div class="rows">
+<div><h3>Set up the backend</h3><p>An Express and TypeScript server on MongoDB, with create, read, update and delete for to-dos. API documentation is generated from the code.</p></div>
+<div><h3>Built sign-up and sign-in</h3><p>Salted password hashing, sign-in with a token kept in a cookie, sign-out, and a check that restores the session. Each person sees only their own to-dos.</p></div>
+<div><h3>Added email verification</h3><p>New users get a link by email and can't sign in until they confirm it.</p></div>
+<div><h3>Made sign-up harder to abuse</h3><p>A limit of 10 requests a minute, later adjustable per environment, and a strong password rule checked on the server.</p></div>
+<div><h3>Gave clear session errors</h3><p>The API tells an expired session apart from a missing or invalid one, so the app can respond properly to each.</p></div>
+<div><h3>Helped the next developer</h3><p>I wrote the backend setup guide, and added Storybook with the first button story on the frontend.</p></div>
+</div></div></section>
+
+<section class="band" id="side"><div class="in">
+<h2>AI side projects</h2>
+<div class="rows">
 <div><div><h3>consult-first</h3><p class="when">September</p></div><p>The policy-first agent described above, with human approval and a hash-chained record. <a href="https://github.com/dexterarmy/consult-first">Read the code on GitHub</a>.</p></div>
 <div><div><h3>Support triage agent</h3><p class="when">November, in progress</p></div><p>An agent for a fictional home store. So far it has a set of 20 sample emails with expected labels, so I can measure it before I trust it.</p></div>
-<div><div><h3>DoApp</h3><p class="when">Before 2026</p></div><p>No commits from me this year. My work on its backend, covering sign-in, rate limiting and email, was in 2025, and the project carried on with the team.</p></div>
 </div></div></section>
 
 <section class="band blue"><div class="in">
