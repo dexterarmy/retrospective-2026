@@ -2,13 +2,12 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Mohit Sharma: 2026 month by month</title><meta name="description" content="What I shipped in each month of 2026.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rethink+Sans:wght@400;600;700;800&display=swap">
-<link rel="stylesheet" href="style.css"></head><body>
-<header class="hero"><div class="top" style="padding-bottom:clamp(36px,5vw,72px)"><div class="in"><nav aria-label="Main"><a href="index.html">Back to the year in review</a></nav>
-<h1>2026, month by month</h1><p class="lead">The main things I shipped, with the number of my pull requests merged each month.</p></div></div></header>
-<main class="band"><div class="in" id="months"></div></main>
-<footer class="band"><div class="in"><p style="margin:0"><a href="index.html">Back to the year in review</a></p></div></footer>
-<script src="months.js"></script>
-<script>{
-document.querySelector('#months').innerHTML=YEAR.map(([m,n,l])=>`<section class="month"><div><h2 style="font-size:30px">${m}</h2><b>${n}</b><span class="soft">merged</span></div><ul>${l.map(t=>`<li>${t}</li>`).join('')}</ul></section>`).join('');
-}</script></body></html>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inconsolata:wght@400;700&family=STIX+Two+Text:ital,wght@0,400;0,600;0,700;1,400&display=swap">
+<link rel="stylesheet" href="style.css"></head><body><main class="page log">
+<p style="margin:0 0 28px"><a href="index.html">Back to the report</a></p>
+<h1>Appendix: 2026, month by month</h1>
+<p>The main things I shipped, with the number of my pull requests merged each month.</p>
+<div id="months"></div>
+<footer><p><a href="index.html">Back to the report</a></p></footer>
+</main><script src="months.js"></script>
+<script>document.querySelector('#months').innerHTML=YEAR.map(([m,n,l])=>`<section class="month"><div><h2>${m}</h2><p>${n} merged</p></div><ul>${l.map(t=>`<li>${t}</li>`).join('')}</ul></section>`).join('')</script></body></html>
