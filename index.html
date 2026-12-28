@@ -11,11 +11,12 @@
 <nav aria-label="Main"><a href="https://dexterarmy.github.io/portfolio/">Mohit Sharma</a><a href="#ai">AI work</a><a href="#platform">Platform</a><a href="#french">French</a><a href="#sports">Sports OTG</a><a href="#doapp">DoApp</a><a href="#side">Side projects</a><a href="log.html">Month by month</a></nav>
 <h1>My 2026: making AI systems answer for themselves</h1>
 <p class="lead">I'm a full stack engineer on Asenion, an AI governance platform. This year I built its policy rule engine, its compliance scoring and its AI testing screens. Outside work I built agents from scratch to learn how they fail.</p>
+<button class="dl" type="button">Download as Markdown</button>
 </div></div>
 <svg id="ridge" role="img" aria-label="Merged pull requests by month: January 6, February 6, March 7, April 5, May 5, June 13, July 13, August 8, September 8, October 16, November 17, December 40"></svg></header>
 
 <section class="band blue" style="padding-top:20px"><div class="in">
-<p style="margin:0 0 36px">Each peak is the number of my pull requests merged that month.</p>
+<p data-md="skip" style="margin:0 0 36px">Each peak is the number of my pull requests merged that month.</p>
 <div class="figs">
 <div><b>144</b><span>pull requests merged, release merges included</span></div>
 <div><b>12</b><span>repositories, in TypeScript, Python and Rust</span></div>
@@ -44,7 +45,7 @@
 <li>Wrote fixes for its tools: paging that cannot loop forever, and a daily summary that still answers when one source is down.</li>
 <li>Put the agent monitoring screens into French.</li>
 <li>Used it in my own work. My coding agent consults our engineering policies over MCP before it merges or deploys.</li></ul></div>
-<div class="demo"><h3>Try the pattern</h3><p>Pick something for the agent to do. This is a simulation in your browser; the hashes are real SHA-256.</p>
+<div class="demo" data-md="The web version of this page has a live demo here: approve or refuse an agent's action, then alter its hash-chained log and watch the chain break."><h3>Try the pattern</h3><p>Pick something for the agent to do. This is a simulation in your browser; the hashes are real SHA-256.</p>
 <div class="btns" id="ask"></div><div id="say" aria-live="polite"></div>
 <h3>Witness log</h3><ol id="chain"></ol>
 <div class="btns"><button id="tamper">Alter the first record</button><button id="reset">Start again</button></div></div>
@@ -70,7 +71,7 @@
 <li><b>Swappable storage.</b> Vectors live in a JSON file or MongoDB, behind one interface.</li></ul></div>
 <div><h3>How close the best passage was to each question</h3>
 <div class="bars" id="bars"></div>
-<p><small>Cosine similarity on 384-dimension local embeddings, measured on a small sample of the Act. The red line is the 0.25 cut-off.</small></p></div>
+<p><small>Cosine similarity on 384-dimension local embeddings, measured on a small sample of the Act. The cut-off is 0.25, drawn as a red line on the web page.</small></p></div>
 </div></section>
 
 <section class="band" id="aiwork"><div class="in">
@@ -95,7 +96,7 @@
 </div></div></section>
 
 <section class="band pink" id="french"><div class="in two">
-<div><p class="fr" lang="fr-CA">Tout en français, en cinq jours</p></div>
+<div><p class="fr" data-md="skip" lang="fr-CA">Tout en français, en cinq jours</p></div>
 <div><h2 style="font-size:28px">The whole app in Canadian French</h2>
 <p>Between 30 November and 4 December I merged 19 pull requests that took the interface, emails and in-app notifications into Canadian French. Report documents stay in English for now.</p>
 <ul><li>English is the source. A missing French key fails the type check, so gaps can't ship quietly.</li>
@@ -149,7 +150,8 @@
 <div><h3>Say how to undo it</h3><p>By December my pull requests named their risk, what I had tested and how to revert them. In January they didn't.</p></div>
 </div></div></section>
 
-<footer class="band"><div class="in"><p class="lead" style="margin:0"><a href="log.html">Read the year month by month</a></p>
+<footer class="band"><div class="in"><p class="lead" data-md="skip" style="margin:0"><a href="log.html">Read the year month by month</a></p>
+<button class="dl" type="button">Download as Markdown</button>
 <p><a href="https://github.com/dexterarmy">GitHub</a> &nbsp; <a href="https://linkedin.com/in/mohit-sharma-094517249">LinkedIn</a> &nbsp; <a href="https://dexterarmy.github.io/portfolio/">Portfolio</a></p>
 <p><small>Counts come from GitHub and git history, up to 28 December 2026. Most of the work is in private repositories. This is a personal page and doesn't speak for my employer.</small></p></div></footer>
 
@@ -195,4 +197,5 @@ document.querySelectorAll('#ask button').forEach((b,i)=>b.onclick=()=>pick(i));
 $('#tamper').onclick=lock(async()=>{log[0].text='Nothing happened here';await show();$('#say').innerHTML='<p><b>The chain is broken.</b> The first record no longer matches its hash, so it and every record after it can no longer be trusted.</p>'});
 $('#reset').onclick=lock(start);
 if(globalThis.crypto?.subtle)lock(start)();else $('.demo').innerHTML='<h3>Consult, approve, act, record</h3><p>Open this page over https to try the live demo.</p>';
-}</script></body></html>
+}</script>
+<script src="months.js"></script><script src="markdown.js"></script></body></html>
