@@ -5,7 +5,7 @@ const Q=[['Maximum fine for banned AI practices?',.730],['Rules on training data
 const plot=(id,draw)=>{const s=$(id),go=()=>{const W=s.clientWidth;if(W)draw(s,W)};new ResizeObserver(go).observe(s);go()};
 const size=(s,W,H)=>{s.setAttribute('viewBox',`0 0 ${W} ${H}`);s.style.height=H+'px'};
 
-plot('#prs',(s,W)=>{const H=300,l=44,b=48,t=20,h=H-b-t,st=(W-l)/12,y=v=>t+h-v/40*h;size(s,W,H);
+plot('#prs',(s,W)=>{const H=Math.max(300,Math.min(420,W*.36)),l=44,b=48,t=20,h=H-b-t,st=(W-l)/12,y=v=>t+h-v/40*h;size(s,W,H);
  s.innerHTML=[0,10,20,30,40].map(v=>`<line class="${v?'gr':'ax'}" x1="${l}" x2="${W}" y1="${y(v)}" y2="${y(v)}"/><text x="${l-8}" y="${y(v)+5}" text-anchor="end">${v}</text>`).join('')
  +YEAR.map(([m,n],i)=>{const x=l+st*i+st*.18,w=st*.64;return `<g><title>${m}: ${n} merged</title><rect x="${l+st*i}" y="${t}" width="${st}" height="${h}" fill="transparent"/><rect class="bar" x="${x}" y="${y(n)}" width="${w}" height="${y(0)-y(n)}"/><text x="${x+w/2}" y="${y(n)-6}" text-anchor="middle">${n}</text><text x="${x+w/2}" y="${H-b+20}" text-anchor="middle">${W<560?m[0]:m.slice(0,3)}</text></g>`}).join('')
  +`<text x="${l+(W-l)/2}" y="${H-4}" text-anchor="middle">month</text><text transform="translate(12 ${t+h/2}) rotate(-90)" text-anchor="middle">pull requests</text>`});
