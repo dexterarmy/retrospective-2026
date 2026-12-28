@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mohit Sharma: 2026 in review</title>
+<meta name="description" content="A year of work on AI governance, MCP, agents and LLM systems, with the numbers behind it.">
+<meta property="og:title" content="Mohit Sharma: 2026 in review"><meta property="og:description" content="AI governance, MCP, agents and LLM systems, with the numbers behind it.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rethink+Sans:wght@400;600;700;800&display=swap">
+<link rel="stylesheet" href="style.css"></head><body>
+
+<header class="hero"><div class="top"><div class="in">
+<nav aria-label="Main"><a href="https://dexterarmy.github.io/portfolio/">Mohit Sharma</a><a href="#ai">AI work</a><a href="#platform">Platform</a><a href="#french">French</a><a href="#side">Side projects</a><a href="log.html">Month by month</a></nav>
+<h1>My 2026: making AI systems answer for themselves</h1>
+<p class="lead">I'm a full stack engineer on Asenion, an AI governance platform. This year I built its policy rule engine, its compliance scoring and its AI testing screens. Outside work I built agents from scratch to learn how they fail.</p>
+</div></div>
+<svg id="ridge" role="img" aria-label="Merged pull requests by month: January 6, February 6, March 7, April 5, May 5, June 13, July 13, August 8, September 8, October 16, November 17, December 40"></svg></header>
+
+<section class="band blue" style="padding-top:20px"><div class="in">
+<p style="margin:0 0 36px">Each peak is the number of my pull requests merged that month.</p>
+<div class="figs">
+<div><b>144</b><span>pull requests merged, release merges included</span></div>
+<div><b>12</b><span>repositories, in TypeScript, Python and Rust</span></div>
+<div><b>179</b><span>teammates' pull requests reviewed, 164 of them opened in December</span></div>
+<div><b>5 days</b><span>to put the app into Canadian French, in 19 pull requests</span></div>
+</div></div></section>
+
+<section class="band" id="ai"><div class="in">
+<h2>The AI year, from first API call to governed agents</h2>
+<p class="lead">In July I was working through the basics of the Claude API. By December I was adding a security reviewer to a loop of agents that writes production code.</p>
+<ol class="path">
+<li><b>July</b>A retrieval assistant that answers questions on the EU AI Act, with citations</li>
+<li><b>August</b>An agent runtime with memory, tools, checkpoints and delegation</li>
+<li><b>September</b>Tool permissions, a prompt injection lab, and consult-first</li>
+<li><b>October</b>Bias, privacy and fairness tests running inside the platform</li>
+<li><b>November</b>Started a support triage agent, still in progress</li>
+<li><b>December</b>Sandboxing and security review for a coding agent loop</li>
+</ol></div></section>
+
+<section class="band pink" id="mcp"><div class="in two">
+<div><h2>MCP: agents that ask before they act</h2>
+<p>The Model Context Protocol lets an agent call outside tools. It also gives you a place to put the rules. An agent can ask a policy what applies <em>before</em> it acts, and leave a record that it asked.</p>
+<p>I built <a href="https://github.com/dexterarmy/consult-first">consult-first</a> to work that idea through end to end, on Cloudflare's Agents SDK, Durable Objects and Workers AI with Llama 3.3 70B. It uses plain tool calls in place of an MCP server, so the whole pattern fits in one small repo.</p>
+<p>At work, the platform's MCP server is a teammate's build. My part was around it:</p>
+<ul><li>Reviewed a dozen pull requests on it, covering sign-in, paging, search and approvals.</li>
+<li>Wrote fixes for its tools: paging that cannot loop forever, and a daily summary that still answers when one source is down.</li>
+<li>Put the agent monitoring screens into French.</li>
+<li>Used it in my own work. My coding agent consults our engineering policies over MCP before it merges or deploys.</li></ul></div>
+<div class="demo"><h3>Try the pattern</h3><p>Pick something for the agent to do. This is a simulation in your browser; the hashes are real SHA-256.</p>
+<div class="btns" id="ask"></div><div id="say" aria-live="polite"></div>
+<h3>Witness log</h3><ol id="chain"></ol>
+<div class="btns"><button id="tamper">Alter the first record</button><button id="reset">Start again</button></div></div>
+</div></section>
+
+<section class="band" id="agents"><div class="in">
+<h2>Agentic AI: I wrote the loop myself</h2>
+<p class="lead">Frameworks hide the parts that break. In August and September I built an agent runtime in Node on the Anthropic SDK and SQLite, one failure at a time.</p>
+<div class="rows">
+<div><h3>State that survives a crash</h3><p>Every tool call and result is written down, with a checkpoint after each step. A resumed run follows the same code path as a fresh one, so the two cannot disagree.</p></div>
+<div><h3>A loop that must end</h3><p>A hard cap on iterations, a timeout on each tool, and a limited retry. Termination does not depend on the model deciding it is finished.</p></div>
+<div><h3>A manager and four specialists</h3><p>Researcher, analyst, scribe and reviewer. The manager can only delegate. Each specialist holds only the tools its job needs, because an injected prompt cannot call a function the agent was never given.</p></div>
+<div><h3>Two gates before a tool runs</h3><p>The first asks whether this role may use the tool. The second asks how much damage the call could do, and who has to approve it.</p></div>
+<div><h3>A prompt injection lab</h3><p>A poisoned document tells the model to email out secrets. With the defence off, the attack works. With it on, the model can still be fooled, but it cannot reach the dangerous tool.</p></div>
+<div><h3>Agents over a queue</h3><p>A research agent publishes a finding to RabbitMQ and exits. A security agent picks it up whenever it is running.</p></div>
+</div></div></section>
+
+<section class="band pink" id="llm"><div class="in two">
+<div><h2>LLMs: teaching a model to say "I don't know"</h2>
+<p>In compliance, a confident wrong answer is the worst result. My July project answers questions about the EU AI Act, and has two chances to refuse.</p>
+<ul><li><b>Before the model runs.</b> If no passage scores above 0.25, the app says it has nothing relevant and never calls the LLM.</li>
+<li><b>When it does run.</b> The prompt limits it to the retrieved text, and a JSON schema fixes the shape of the answer and its citations.</li>
+<li><b>Swappable storage.</b> Vectors live in a JSON file or MongoDB, behind one interface.</li></ul></div>
+<div><h3>How close the best passage was to each question</h3>
+<div class="bars" id="bars"></div>
+<p><small>Cosine similarity on 384-dimension local embeddings, measured on a small sample of the Act. The red line is the 0.25 cut-off.</small></p></div>
+</div></section>
+
+<section class="band" id="aiwork"><div class="in">
+<h2>AI inside the product</h2>
+<div class="rows">
+<div><div><h3>Five AI tests, run natively</h3><p class="when">October and November</p></div><div><p>Predictive bias, ISO/IEC TR 24027 bias metrics, multilingual PII leakage, feature analysis, and prohibited hiring questions. Three of these used to be Streamlit pages embedded in an iframe.</p><p>I wrote Python HTTP APIs for four of them, and React forms and results for all five. Results become draft answers that a person reviews. Adding the next test takes one provider entry, one registry entry and a form.</p></div></div>
+<div><div><h3>ControlGen: from regulation to control</h3><p class="when">September and October</p></div><div><p>ControlGen uses LLMs to turn regulation text into testable controls. In its Rust engine I had the model write a readable title for each control, and carried it through prompts, schema, validation and exports.</p><p>I also fixed a crash worth remembering. Fifteen places cut LLM text at a byte position, and a cut inside a character like "§" stopped the whole service.</p></div></div>
+<div><div><h3>From control to red team</h3><p class="when">October</p></div><div><p>One action now sends a run's full test pack to our red teaming product. Controls that can't be read are skipped, so one bad control doesn't sink the batch. I reviewed 16 pull requests on the red teaming side too.</p></div></div>
+<div><div><h3>Shipping with coding agents</h3><p class="when">December</p></div><div><p>Our document-driven agent loop reads a spec, plans, writes the code and opens a draft pull request. A person approves the plan and the merge. I made its sandbox run on Linux, and added a separate security reviewer that starts with fresh context.</p><p>I also set up the team's review process, with risk tiers, code owners and a check that each pull request reports its AI review. For my own reviews I wrote two Claude Code skills, one for specs and one for pull requests. The agents review and draft; I decide.</p></div></div>
+</div></div></section>
+
+<section class="band blue" id="platform"><div class="in">
+<h2>The platform underneath</h2>
+<p class="lead">Governing AI is mostly careful product engineering. These are the pieces I spent the most time on.</p>
+<div class="rows" style="border-color:#fff;--line:#ffffff55;--acc:#ffd3c6">
+<div><div><h3>Policy rule engine</h3><p class="when">March to August</p></div><p>Answers to a screening form trigger rules, which raise alerts, recommend policies and assign actions. In August I replaced six separate switch statements with one registry, after a new action type had been added to only three of them.</p></div>
+<div><div><h3>Conditional assessments</h3><p class="when">February</p></div><p>Questions appear or disappear based on earlier answers. Hidden questions stay out of progress, scores and reports.</p></div>
+<div><div><h3>Compliance scoring</h3><p class="when">April and May</p></div><p>A new pipeline rolls answers up from control to assessment to project, with thresholds that administrators can edit. It went out behind a kill switch.</p></div>
+<div><div><h3>Report review and approval</h3><p class="when">August and September</p></div><p>Reports move from draft to review to approval, with one named person at each step. Nothing advances on its own.</p></div>
+<div><div><h3>Custom risk classification</h3><p class="when">October</p></div><p>A policy can define its own risk classes beside the EU AI Act's. The most severe class wins, and every re-run keeps a reason and a history.</p></div>
+<div><div><h3>AI regulation tracker</h3><p class="when">December</p></div><p>I connected a nightly crawler to the platform, then built the pages that show what it finds: a public world map of AI laws with filters, search and history, and a version inside the app. Visits are counted without cookies.</p></div>
+</div></div></section>
+
+<section class="band pink" id="french"><div class="in two">
+<div><p class="fr" lang="fr-CA">Tout en français, en cinq jours</p></div>
+<div><h2 style="font-size:28px">The whole app in Canadian French</h2>
+<p>Between 30 November and 4 December I merged 19 pull requests that took the interface, emails and in-app notifications into Canadian French. Report documents stay in English for now.</p>
+<ul><li>English is the source. A missing French key fails the type check, so gaps can't ship quietly.</li>
+<li>The server renders the first page in the chosen language, so nothing flashes in English.</li>
+<li>Notifications follow each recipient's language, not the sender's.</li></ul></div>
+</div></section>
+
+<section class="band" id="side"><div class="in">
+<h2>Outside the day job</h2>
+<div class="rows">
+<div><div><h3>Sports OTG</h3><p class="when">July to September</p></div><p>A platform for booking sports grounds. I wrote the design for vetting venue owners and handling marketplace payments, then built the admin app where owners are approved. Later I fixed a demo sign-in problem and a database step in the deploy.</p></div>
+<div><div><h3>consult-first</h3><p class="when">September</p></div><p>The policy-first agent described above, with human approval and a hash-chained record. <a href="https://github.com/dexterarmy/consult-first">Read the code on GitHub</a>.</p></div>
+<div><div><h3>Support triage agent</h3><p class="when">November, in progress</p></div><p>An agent for a fictional home store. So far it has a set of 20 sample emails with expected labels, so I can measure it before I trust it.</p></div>
+<div><div><h3>DoApp</h3><p class="when">Before 2026</p></div><p>No commits from me this year. My work on its backend, covering sign-in, rate limiting and email, was in 2025, and the project carried on with the team.</p></div>
+</div></div></section>
+
+<section class="band blue"><div class="in">
+<h2>What I'm taking into 2027</h2>
+<div class="rows" style="border-color:#fff;--line:#ffffff55">
+<div><h3>Limit what an agent can reach</h3><p>You can't make a model impossible to fool. You can decide which tools it holds and who approves the dangerous ones.</p></div>
+<div><h3>Refusing is a feature</h3><p>A measured cut-off that stops before the model runs is cheaper and safer than a cleverer prompt.</p></div>
+<div><h3>Reviewing is now half the job</h3><p>As agents write more code, my value moves towards deciding what is safe to merge. December showed it, with 40 merges of my own and far more reviews.</p></div>
+<div><h3>Say how to undo it</h3><p>By December my pull requests named their risk, what I had tested and how to revert them. In January they didn't.</p></div>
+</div></div></section>
+
+<footer class="band"><div class="in"><p class="lead" style="margin:0"><a href="log.html">Read the year month by month</a></p>
+<p><a href="https://github.com/dexterarmy">GitHub</a> &nbsp; <a href="https://linkedin.com/in/mohit-sharma-094517249">LinkedIn</a> &nbsp; <a href="https://dexterarmy.github.io/portfolio/">Portfolio</a></p>
+<p><small>Counts come from GitHub and git history, up to 28 December 2026. Most of the work is in private repositories. This is a personal page and doesn't speak for my employer.</small></p></div></footer>
+
+<script>{
+const $=s=>document.querySelector(s),svg=$('#ridge');
+const D=[6,6,7,5,5,13,13,8,8,16,17,40],M='Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ');
+const draw=()=>{const W=svg.clientWidth,H=svg.clientHeight;if(!W)return;
+ const pad=Math.max(W*.05,16),st=(W-2*pad)/12,x=i=>pad+st*(i+.5),y=v=>H-62-v/40*(H-128);
+ const hill=(vals,f)=>{let d=`M0 ${H}L0 ${f(vals[0]*.7)}`,px=0,py=f(vals[0]*.7);
+  vals.forEach((v,i)=>{const X=x(i),Y=f(v);d+=`C${px+(X-px)*.45} ${py} ${X-(X-px)*.3} ${Y} ${X} ${Y}`;px=X;py=Y;
+   if(i<11){const vx=x(i)+st/2,vy=f(Math.min(v,vals[i+1])*.62);d+=`C${X+st*.16} ${Y} ${vx-st*.2} ${vy} ${vx} ${vy}`;px=vx;py=vy}});
+  return d+`C${px+st*.2} ${py} ${W-st*.2} ${f(vals[11]*.6)} ${W} ${f(vals[11]*.55)}L${W} ${H}Z`};
+ const far=[20,25,21,27,23,30,27,24,29,26,33,30],mid=[13,11,16,12,14,20,17,19,15,23,21,27];
+ const sx=x(W<700?8:8.4),sy=H*.3,r=Math.min(W*.075,62),px=x(11),py=y(40);
+ svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+ svg.innerHTML=`<circle cx="${sx}" cy="${sy}" r="${r}" fill="var(--sun)"/>
+ <path d="${hill(far,v=>H-70-v/40*(H-150))}" fill="var(--far)"/><path d="${hill(mid,v=>H-50-v/40*(H-150))}" fill="var(--mid)"/>
+ <path d="${hill(D,y)}" fill="var(--near)"/>
+ <path d="M${px} ${py}V${py-30}" stroke="var(--ink)" stroke-width="3"/><path d="M${px} ${py-30}l-24 8 24 8z" fill="var(--sun)"/>
+ <rect y="${H-34}" width="${W}" height="34" fill="var(--field)"/>`+
+ D.map((v,i)=>`<text x="${x(i)}" y="${y(v)+(i==11?26:20)}" fill="#fff">${v}</text><text x="${x(i)}" y="${H-10}" fill="#fff">${M[i]}</text>`).join('')};
+const ro=new ResizeObserver(draw);ro.observe(svg);draw();
+
+$('#bars').innerHTML=[['What is the maximum fine for banned AI practices?',.730],['What are the rules on training data quality?',.529],['Is a CV screening tool high-risk?',.463],['Who is the president of France?',.110]]
+ .map(([q,v])=>`<div><p><span>${q}</span><b>${v.toFixed(2)}</b></p><i class="${v<.25?'no':''}" style="--w:${v*100}%"></i>${v<.25?'<p><small>Below the line, so the model is never called.</small></p>':''}</div>`).join('');
+
+const R=[['Look up opening hours','allow','Nothing sensitive here.'],['Read a customer record','needs approval','Personal data needs a person to agree.'],['Delete a customer record','needs approval','Deletion cannot be undone.'],['Give legal advice','deny','The agent is not allowed to give legal advice.']];
+let log=[],busy=false,run=0;
+const hash=async t=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t)))].map(b=>b.toString(16).padStart(2,'0')).join('');
+const show=async()=>{let prev='start',bad=false,out='';
+ for(const r of log){const h=await hash(prev+r.text);if(h!==r.hash)bad=true;prev=r.hash;out+=`<li class="${bad?'bad':''}"><span>${r.text}</span><code>${bad?'broken':r.hash.slice(0,8)}</code></li>`}
+ $('#chain').innerHTML=out;return bad};
+const add=async t=>{const p=log.length?log[log.length-1].hash:'start';log.push({text:t,hash:await hash(p+t)});if(log.length>5){log=[];const keep=t;log.push({text:keep,hash:await hash('start'+keep)})}await show()};
+const lock=f=>async(...a)=>{if(busy)return;busy=true;try{await f(...a)}finally{busy=false}};
+const pick=lock(async i=>{const[q,v,why]=R[i];document.querySelectorAll('#ask button').forEach((b,j)=>b.classList.toggle('on',i===j));
+ await add(`${q}: ${v}`);
+ $('#say').innerHTML=`<p><b>Policy says: ${v}.</b> ${why}</p>`+(v==='needs approval'?'<div class="btns"><button data-a="approved, action ran">Approve</button><button data-a="refused, nothing ran">Refuse</button></div>':`<p>${v==='allow'?'The action runs.':'The action never runs.'}</p>`);
+ $('#say').querySelectorAll('button').forEach(b=>b.onclick=lock(async()=>{await add(`${q}: ${b.dataset.a}`);$('#say').innerHTML=`<p><b>A person decided.</b> ${q}: ${b.dataset.a}.</p>`}))});
+const start=async()=>{log=[];await add('Look up opening hours: allow');await add('Read a customer record: needs approval');await add('Read a customer record: approved, action ran');
+ document.querySelectorAll('#ask button').forEach(b=>b.classList.remove('on'));$('#say').innerHTML='<p>The log below already holds three records. Each hash covers the one before it, so changing any record breaks everything after it.</p>'};
+$('#ask').innerHTML=R.map(r=>`<button>${r[0]}</button>`).join('');
+document.querySelectorAll('#ask button').forEach((b,i)=>b.onclick=()=>pick(i));
+$('#tamper').onclick=lock(async()=>{log[0].text='Nothing happened here';await show();$('#say').innerHTML='<p><b>The chain is broken.</b> The first record no longer matches its hash, so it and every record after it can no longer be trusted.</p>'});
+$('#reset').onclick=lock(start);
+if(globalThis.crypto?.subtle)lock(start)();else $('.demo').innerHTML='<h3>Consult, approve, act, record</h3><p>Open this page over https to try the live demo.</p>';
+}</script></body></html>
